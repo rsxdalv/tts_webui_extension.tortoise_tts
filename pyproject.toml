@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tts_webui_extension.tortoise_tts"
-version = "0.2.1"
+version = "0.2.2"
 description = "Tortoise TTS is a high-quality text-to-speech model with voice cloning capabilities"
 readme = "README.md"
 authors = [
@@ -18,6 +18,8 @@ classifiers = [
 ]
 dependencies = [
     "tts-webui.tortoise-tts",
+    # tortoise imports transformers.utils.model_parallel_utils, which transformers 5 removed
+    "transformers>=4.43,<5",
 ]
 
 [project.urls]
