@@ -45,3 +45,19 @@ This extension provides a high-quality text-to-speech model with voice cloning c
 - Temperature: Controls randomness in the diffusion model
 
 This extension uses the [Tortoise TTS](https://github.com/neonbjb/tortoise-tts) model.
+
+## Bundled UI
+
+The extension ships a page for TTS-WebUI's own renderer, in `tts_webui_extension/tortoise_tts/ui/`:
+
+- `extension.json`: the record (what the page may call and use). It names only routes the app lists for pages.
+- `page.json`: the page, built from `ui-src/page.tsx` (the same fields and ranges as the app's Tortoise page: model and speaker menus,
+  presets, the autoregressive and diffusion sliders, tokenizer upload, seed, history).
+
+TTS-WebUI finds it in this package's environment and shows it as the **Bundled** view of the engine's page
+(`/python/tortoise_tts?stage=bundled`); there is nothing to install separately. It is data the app checks, with no code of its own,
+and it works only in an app that lists the routes it calls. `pyproject.toml` ships `ui/*.json` and `ui/*.js` as package data.
+
+To change it, edit `ui-src/page.tsx`, build it with the app's compiler
+(`node frontend/packages/ui-json/bin/ui-json.mjs ui-src/page.tsx --trust untrusted`) and copy the `page.json` it writes into
+`tts_webui_extension/tortoise_tts/ui/`.

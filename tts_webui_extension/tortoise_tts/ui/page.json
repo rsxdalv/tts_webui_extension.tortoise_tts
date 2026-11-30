@@ -1,0 +1,630 @@
+{
+  "schema": 1,
+  "id": "tortoise-tts",
+  "title": "Tortoise",
+  "state": {
+    "text": "Howdy!",
+    "speaker": "random",
+    "preset": "ultra_fast",
+    "model": "Default",
+    "seed": 0,
+    "use_random_seed": true,
+    "samples": 16,
+    "temperature": 0.8,
+    "length_penalty": 1,
+    "repetition_penalty": 2,
+    "top_p": 0.8,
+    "max_mel_tokens": 500,
+    "diffusion_iterations": 30,
+    "cond_free": false,
+    "cond_free_k": 2,
+    "diffusion_temperature": 1,
+    "split_prompt": true,
+    "candidates": 1,
+    "kv_cache": false,
+    "use_deepspeed": false,
+    "half": false,
+    "use_basic_cleaners": false,
+    "tokenizer": "",
+    "generation_name": "",
+    "refresh": 0
+  },
+  "history": "tortoise-tts",
+  "data": {
+    "speakers": {
+      "source": "ext:speakers",
+      "deps": [
+        "refresh"
+      ]
+    },
+    "models": {
+      "source": "ext:models",
+      "deps": [
+        "refresh"
+      ]
+    }
+  },
+  "calls": {
+    "ext": [
+      "generate",
+      "models",
+      "open_folder",
+      "speakers",
+      "unload_model"
+    ],
+    "host": [
+      "state.patch",
+      "text.split"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "flex w-full flex-col gap-y-2 pt-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex flex-row gap-x-2"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex min-w-0 flex-1 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell flex flex-col gap-y-4"
+                    },
+                    "children": [
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "flex items-end gap-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Select",
+                            "props": {
+                              "className": "min-w-0 flex-1",
+                              "bind": "model",
+                              "label": "Model",
+                              "options": "$data.models ?? []"
+                            }
+                          },
+                          {
+                            "type": "Button",
+                            "props": {
+                              "variant": "ghost",
+                              "icon": "folder-open",
+                              "title": "Open the models folder",
+                              "onClick": {
+                                "call": "ext:open_folder",
+                                "args": {
+                                  "path": "'data/models/tortoise'"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "Button",
+                            "props": {
+                              "variant": "ghost",
+                              "icon": "refresh-cw",
+                              "title": "Refresh the lists",
+                              "onClick": {
+                                "call": "host:state.patch",
+                                "args": {
+                                  "refresh": "refresh + 1"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "Button",
+                            "props": {
+                              "variant": "ghost",
+                              "icon": "server-off",
+                              "title": "Unload model",
+                              "onClick": {
+                                "call": "ext:unload_model",
+                                "args": {}
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "flex justify-between gap-4"
+                        },
+                        "children": [
+                          {
+                            "type": "div",
+                            "props": {
+                              "className": "my-auto flex w-52 flex-col gap-4"
+                            },
+                            "children": [
+                              {
+                                "type": "Toggle",
+                                "props": {
+                                  "bind": "kv_cache",
+                                  "label": "KV Cache"
+                                }
+                              },
+                              {
+                                "type": "Toggle",
+                                "props": {
+                                  "bind": "use_deepspeed",
+                                  "label": "Deepspeed"
+                                }
+                              },
+                              {
+                                "type": "Toggle",
+                                "props": {
+                                  "bind": "half",
+                                  "label": "Half precision"
+                                }
+                              },
+                              {
+                                "type": "Toggle",
+                                "props": {
+                                  "bind": "use_basic_cleaners",
+                                  "label": "Basic Cleaners"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "div",
+                            "props": {
+                              "className": "order-2 mb-auto flex w-full flex-col gap-2"
+                            },
+                            "children": [
+                              {
+                                "type": "FileInput",
+                                "props": {
+                                  "bind": "tokenizer",
+                                  "label": "Tokenizer",
+                                  "accept": ".json"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell flex items-end gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Select",
+                        "props": {
+                          "className": "min-w-0 flex-1",
+                          "bind": "speaker",
+                          "label": "Speaker",
+                          "options": "$data.speakers ?? []"
+                        }
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "ghost",
+                          "icon": "folder-open",
+                          "title": "Open the voices folder",
+                          "onClick": {
+                            "call": "ext:open_folder",
+                            "args": {
+                              "path": "'voices/tortoise'"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "Button",
+                        "props": {
+                          "variant": "ghost",
+                          "icon": "refresh-cw",
+                          "title": "Refresh the lists",
+                          "onClick": {
+                            "call": "host:state.patch",
+                            "args": {
+                              "refresh": "refresh + 1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell"
+                    },
+                    "children": [
+                      {
+                        "type": "Radio",
+                        "props": {
+                          "bind": "preset",
+                          "label": "Preset",
+                          "options": [
+                            {
+                              "value": "ultra_fast",
+                              "label": "Ultra Fast",
+                              "icon": "minus"
+                            },
+                            {
+                              "value": "fast",
+                              "label": "Fast",
+                              "icon": "activity"
+                            },
+                            {
+                              "value": "standard",
+                              "label": "Standard",
+                              "icon": "audio-waveform"
+                            },
+                            {
+                              "value": "high_quality",
+                              "label": "High Quality",
+                              "icon": "audio-lines"
+                            }
+                          ],
+                          "onChange": {
+                            "call": "host:state.patch",
+                            "args": {
+                              "samples": "preset == 'high_quality' ? 256 : preset == 'standard' ? 256 : preset == 'fast' ? 96 : preset == 'ultra_fast' ? 16 : 16",
+                              "diffusion_iterations": "preset == 'high_quality' ? 400 : preset == 'standard' ? 200 : preset == 'fast' ? 80 : preset == 'ultra_fast' ? 30 : 30",
+                              "cond_free": "preset == 'high_quality' ? true : preset == 'standard' ? true : preset == 'fast' ? true : preset == 'ultra_fast' ? false : false"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex flex-col gap-y-0"
+                    },
+                    "children": [
+                      {
+                        "type": "h2",
+                        "props": {
+                          "className": "text-md"
+                        },
+                        "children": [
+                          "Autoregressive Parameters"
+                        ]
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "cell grid grid-cols-6 items-end gap-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "samples",
+                              "label": "Samples",
+                              "min": 4,
+                              "max": 256,
+                              "step": 1,
+                              "decimals": 0,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "temperature",
+                              "label": "Temperature",
+                              "min": 0,
+                              "max": 1,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "length_penalty",
+                              "label": "Length penalty",
+                              "min": 0,
+                              "max": 10,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "repetition_penalty",
+                              "label": "Repetition penalty",
+                              "min": 0,
+                              "max": 10,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "top_p",
+                              "label": "Top P",
+                              "min": 0,
+                              "max": 1,
+                              "step": 0.01,
+                              "decimals": 2,
+                              "orientation": "vertical"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "max_mel_tokens",
+                              "label": "Max mel tokens",
+                              "min": 0,
+                              "max": 600,
+                              "step": 1,
+                              "decimals": 0,
+                              "orientation": "vertical"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TextArea",
+                    "props": {
+                      "bind": "text",
+                      "label": "Prompt",
+                      "rows": 6,
+                      "info": "Optimal length per generation/line: 200 characters"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex min-w-0 flex-1 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex flex-col gap-y-0"
+                    },
+                    "children": [
+                      {
+                        "type": "h2",
+                        "props": {
+                          "className": "text-md"
+                        },
+                        "children": [
+                          "Diffusion Parameters"
+                        ]
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "cell flex flex-col gap-y-2"
+                        },
+                        "children": [
+                          {
+                            "type": "div",
+                            "props": {
+                              "className": "flex w-full justify-around gap-2"
+                            },
+                            "children": [
+                              {
+                                "type": "Slider",
+                                "props": {
+                                  "bind": "diffusion_iterations",
+                                  "label": "Diffusion iterations",
+                                  "min": 0,
+                                  "max": 400,
+                                  "step": 1,
+                                  "decimals": 0,
+                                  "orientation": "vertical"
+                                }
+                              },
+                              {
+                                "type": "Slider",
+                                "props": {
+                                  "bind": "cond_free_k",
+                                  "label": "Cond free K",
+                                  "min": 0,
+                                  "max": 10,
+                                  "step": 1,
+                                  "decimals": 0,
+                                  "orientation": "vertical"
+                                }
+                              },
+                              {
+                                "type": "Slider",
+                                "props": {
+                                  "bind": "diffusion_temperature",
+                                  "label": "Diffusion temperature",
+                                  "min": 0,
+                                  "max": 1,
+                                  "step": 0.01,
+                                  "decimals": 2,
+                                  "orientation": "vertical"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Separator"
+                          },
+                          {
+                            "type": "Toggle",
+                            "props": {
+                              "bind": "cond_free",
+                              "label": "Use Cond Free"
+                            }
+                          },
+                          {
+                            "type": "Show",
+                            "props": {
+                              "when": "cond_free"
+                            },
+                            "children": [
+                              {
+                                "type": "p",
+                                "props": {
+                                  "className": "text-sm text-muted-foreground"
+                                },
+                                "children": [
+                                  "Cond free runs the diffusion twice per step. It is slower and sounds cleaner."
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "flex flex-col gap-y-0"
+                    },
+                    "children": [
+                      {
+                        "type": "h2",
+                        "props": {
+                          "className": "text-md"
+                        },
+                        "children": [
+                          "Generation Parameters"
+                        ]
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "cell flex flex-col gap-y-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Toggle",
+                            "props": {
+                              "bind": "split_prompt",
+                              "label": "Generate each line separately"
+                            }
+                          },
+                          {
+                            "type": "Button",
+                            "props": {
+                              "variant": "secondary",
+                              "icon": "wrap-text",
+                              "onClick": {
+                                "call": "host:text.split",
+                                "args": {
+                                  "field": "'text'"
+                                },
+                                "then": [
+                                  {
+                                    "call": "host:state.patch",
+                                    "args": {
+                                      "split_prompt": "true"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "children": [
+                              "Split prompt into lines by length"
+                            ]
+                          },
+                          {
+                            "type": "Separator"
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "candidates",
+                              "label": "Candidates",
+                              "min": 1,
+                              "max": 9,
+                              "step": 1
+                            }
+                          },
+                          {
+                            "type": "Separator"
+                          },
+                          {
+                            "type": "SeedInput",
+                            "props": {
+                              "bind": "seed",
+                              "randomBind": "use_random_seed"
+                            }
+                          },
+                          {
+                            "type": "Separator"
+                          },
+                          {
+                            "type": "TextInput",
+                            "props": {
+                              "bind": "generation_name",
+                              "label": "Generation name"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex flex-row gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "Tortoise output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToTortoise",
+                "sendToTortoiseVoiceGeneration"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
