@@ -53,6 +53,10 @@ The extension ships a page for TTS-WebUI's own renderer, in `tts_webui_extension
 - `extension.json`: the record (what the page may call and use). It names only routes the app lists for pages.
 - `page.json`: the page, built from `ui-src/page.tsx` (the same fields and ranges as the app's Tortoise page: model and speaker menus,
   presets, the autoregressive and diffusion sliders, tokenizer upload, seed, history).
+- `views.json`: which views of the engine's page this extension supports and prefers, in order. `supported` and `preferred` use the
+  app's view names: `classic` (Gradio's own page), `mirror` and `lite` (the app's renderer on Gradio or on the Gradio-free shim),
+  `custom` and `bundled`. The app opens on the first preferred view it can show, dims the others, and lets the user override it in the
+  engine's settings. Here: all of classic, mirror, lite and bundled are supported; classic is preferred, then bundled.
 
 TTS-WebUI finds it in this package's environment and shows it as the **Bundled** view of the engine's page
 (`/python/tortoise_tts?stage=bundled`); there is nothing to install separately. It is data the app checks, with no code of its own,
